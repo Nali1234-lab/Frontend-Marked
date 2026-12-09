@@ -1,0 +1,14 @@
+/* src/components/HomeIcon.module.css */
+
+.icon {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  
+  /* DET HER ER MAGIEN */
+  position: fixed; /* Den låser sig fast til skærmen */
+  top: 20px;       /* 20px fra toppen */
+  right: 20px;     /* 20px fra højre side */
+  
+  z-index: 1000;   /* Sikrer, at den ligger oven på alt andet indhold */
+}

@@ -1,0 +1,8 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px; /* Skiftede 80px ud med 40px, så det ikke skubber så meget */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
