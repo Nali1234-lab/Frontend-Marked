@@ -13,12 +13,7 @@ export default function InfoPage({ title, subtitle, children }) {
         <div className={styles.content}>
           {children}
         </div>
-        
-        <Link to="/" className={styles.backLink}>
-          Back
-        </Link>
       </div>
-
     </div>
   );
 }

@@ -1,22 +1,32 @@
-import { Link } from "react-router";
-import styles from "./Navbar.module.css"; // Vi bruger CSS Modules (fra Uge 4 pensum)
+import { Link, useLocation } from "react-router";
+import styles from "./Navbar.module.css";
+import CartIcon from "./CartIcon";
+import Logo from "./Logo";
 
 export default function Navbar() {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   return (
     <nav className={styles.nav}>
-      {/* Logo / Forside link */}
-      <div className={styles.logo}>
-        <Link to="/" className={styles.logoText}>Kitchen & Cloth</Link>
+      <div className={styles.leftSection}>
+        <Link to="/cart"><CartIcon /></Link>
+        <Link to="/" className={styles.link}>Sale</Link>
+        <Link to="/categories" className={styles.link}>Categories</Link>
       </div>
 
-      {/* Menu links */}
-      <div className={styles.links}>
-        <Link to="/categories" className={styles.link}>Categories</Link>
-        <Link to="/about" className={styles.link}>About</Link>
-        <Link to="/support" className={styles.link}>Support</Link>
-        <Link to="/shipping" className={styles.link}>Shipping</Link>
-        <Link to="/login" className={styles.link}>Log in</Link>
-        <Link to="/cart" className={styles.link}>Cart</Link>
+      <div className={styles.centerSection}>
+        {isHome && (
+          <Link to="/">
+            <Logo />
+          </Link>
+        )}
+      </div>
+
+      <div className={styles.rightSection}>
+        <Link to="/login" className={`${styles.authBtn} ${styles.loginBtn}`}>Log in</Link>
+        <Link to="/signup" className={styles.authBtn}>Sign up</Link>
+        <input type="text" placeholder="search/" className={styles.searchBar} />
       </div>
     </nav>
   );

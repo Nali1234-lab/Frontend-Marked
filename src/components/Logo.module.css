@@ -1,0 +1,29 @@
+.logo {
+  width: 270px;
+  text-align: center;
+  line-height: 44px;
+  letter-spacing: 0.15px;
+}
+
+.flower {
+  color: #667D61;
+  -webkit-text-stroke: 1px #8B8F41;
+  font-family: "Noto Sans Symbols", sans-serif;
+  font-size: 17px;
+}
+
+.word,
+.ampersand {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.word {
+  color: #54CD80;
+}
+
+.ampersand {
+  color: #667D61;
+  font-style: italic;
+}
