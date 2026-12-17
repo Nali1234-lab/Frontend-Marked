@@ -6,10 +6,12 @@ import Logo from "./Logo";
 export default function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === "/";
-   const pageTitles = {
+const pageTitles = {
   "/about": "About Us",
   "/shipping": "Shipping & Delivery",
-  "/support": "Support"
+  "/support": "Support",
+  "/login": "Login",
+  "/signup": "Sign up"
 };
  const pageTitle = pageTitles[location.pathname];
   return (
