@@ -2,7 +2,7 @@ import InfoPage from "../components/InfoPage";
 
 export default function Shipping() {
   return (
-    <InfoPage title="Shipping & Delivery">
+    <InfoPage title="Shipping Information" subtitle="Learn about our shipping process and what to expect.">
       <p>
         <strong>Your Delivery Address</strong><br />
         Please enter your full delivery address at checkout.<br />

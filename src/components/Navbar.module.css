@@ -16,6 +16,7 @@
 
 .leftSection { gap: 20px; }
 .centerSection { justify-content: center; }
+.centerSection a { text-decoration: none; }
 .rightSection { justify-content: flex-end; gap: 8px; }
 
 .link {
