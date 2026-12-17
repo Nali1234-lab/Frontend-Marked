@@ -1,5 +1,5 @@
 .container {
-  max-width: 900px;
+  max-width: none; /* Fjernet max-width for at gøre containeren fuld bredde */
   margin: 0 auto;
   padding: 40px 20px; /* Skiftede 80px ud med 40px, så det ikke skubber så meget */
   display: flex;
