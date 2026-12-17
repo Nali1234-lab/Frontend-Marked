@@ -1,16 +1,18 @@
-import { Link } from "react-router";
 import styles from "./InfoPage.module.css";
 
-export default function InfoPage({ title, subtitle, children }) {
+export default function InfoPage({ content }) {
   return (
-    <div> 
-      <div className={styles.container}>
-        <h1 className={styles.title}>{title}</h1>
-        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-        
-        <div className={styles.content}>
-          {children}
-        </div>
+    <div className={styles.container}>
+      <h1 className={styles.title}>{content.title}</h1>
+      {content.subtitle && <p className={styles.subtitle}>{content.subtitle}</p>}
+
+      <div className={styles.content}>
+        {content.sections.map((section) => (
+          <div key={section.heading}>
+            <h2>{section.heading}</h2>
+            <p>{section.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   );
