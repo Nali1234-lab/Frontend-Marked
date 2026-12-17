@@ -1,19 +1,46 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import styles from "./AuthPage.module.css";
+import { signup } from "../apiFacade";
 
 export default function Signup() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    console.log("Signup:", email);
+    if (!name || !email || !password || !confirm) {
+      setError("Please fill in all fields.");
+      return;
+    }
+    if (password !== confirm) {
+      setError("Passwords do not match.");
+      return;
+    }
+    try {
+      await signup(name, email, password);
+      navigate("/login");
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
     <div className={styles.wrapper}>
       <form className={styles.card} onSubmit={handleSubmit}>
+        <label className={styles.label} htmlFor="name">Name</label>
+        <input
+          id="name"
+          className={styles.input}
+          type="text"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+
         <label className={styles.label} htmlFor="email">Email</label>
         <input
           id="email"
@@ -42,6 +69,10 @@ export default function Signup() {
         />
 
         <button className={styles.button} type="submit">Sign up</button>
+
+        {error && <p className={styles.error}>{error}</p>}
+
+        <Link to="/login" className={styles.smallLink}>Log in</Link>
       </form>
     </div>
   );
