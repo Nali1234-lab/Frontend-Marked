@@ -12,7 +12,7 @@ async function handleHttpErrors(res) {
     409: "This email is already registered.",
     500: "Server error. Try again later.",
   };
-  throw new Error(body.message || reasons[res.status] || `Error ${res.status}`);
+  throw new Error(body.msg || reasons[res.status] || `Error ${res.status}`);
 }
 
 async function request(path, options) {
@@ -60,4 +60,12 @@ export function getUserEmail() {
   } catch {
     return null;
   }
+}
+
+export async function getCategories() {
+  return request("/categories");
+}
+
+export async function getProductsByCategory(categoryId) {
+  return request(`/products?categoryId=${categoryId}`);
 }

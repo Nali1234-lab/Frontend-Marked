@@ -7,6 +7,7 @@ import Support from "./pages/Support";
 import Shipping from "./pages/Shipping";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Products from "./pages/Products";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/shipping" element={<Shipping />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/category/:id" element={<Products />} />
         </Routes>
       </main>
       <Footer />

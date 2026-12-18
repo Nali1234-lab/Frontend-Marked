@@ -1,0 +1,35 @@
+.dropdown {
+  position: relative;
+}
+
+.button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+}
+
+.card {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background-color: #cfc4a8;
+  padding: 16px 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.link {
+  text-decoration: none;
+  color: #000;
+  font-size: 20px;
+  font-weight: 600;
+}
