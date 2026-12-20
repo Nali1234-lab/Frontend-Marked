@@ -64,3 +64,45 @@
   cursor: pointer;
 }
 
+@media (max-width: 768px) {
+  .nav {
+    height: auto;
+    min-height: 60px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .leftSection,
+  .centerSection,
+  .rightSection {
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .centerSection {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .link {
+    font-size: 18px;
+  }
+
+  .searchBar {
+    width: 90px;
+    padding: 4px 8px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .authBtn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
