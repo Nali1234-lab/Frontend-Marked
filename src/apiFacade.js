@@ -1,4 +1,4 @@
-const URL = "http://localhost:7070/api";
+const URL = import.meta.env.VITE_API_URL;
 
 async function handleHttpErrors(res) {
   if (res.ok) return res.json();

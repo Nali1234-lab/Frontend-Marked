@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import { getProductsByCategory } from "../apiFacade";
+import ProductCard from "../components/ProductCard";
 
 export default function Products() {
   const { id } = useParams();
@@ -9,10 +10,7 @@ export default function Products() {
 
   useEffect(() => {
     getProductsByCategory(id)
-      .then((data) => {
-        console.log(data);
-        setProducts(data);
-      })
+      .then(setProducts)
       .catch((err) => setError(err.message));
   }, [id]);
 
@@ -21,7 +19,7 @@ export default function Products() {
       {error && <p>{error}</p>}
       {products.length === 0 && !error && <p>No products in this category.</p>}
       {products.map((p) => (
-        <p key={p.id}>{p.name}</p>
+        <ProductCard key={p.id} product={p} />
       ))}
     </div>
   );
