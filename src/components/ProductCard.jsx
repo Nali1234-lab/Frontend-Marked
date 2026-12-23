@@ -1,10 +1,14 @@
 export default function ProductCard({ product }) {
   return (
-    <div className="product-card">
-      <img src={product.image} alt={product.name} />
+    <div>
+      <img
+        src={`/images/products/${product.id}.jpg`}
+        alt={product.name}
+        width="200"
+        onError={(e) => (e.target.style.display = "none")}
+      />
       <h3>{product.name}</h3>
-      <p>{product.description}</p>
-      <p>${product.price}</p>
+      <p>{product.price} kr</p>
     </div>
   );
 }
